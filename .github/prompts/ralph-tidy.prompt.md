@@ -3,6 +3,7 @@ name: ralph-tidy
 description: "Non-destructive cleanup: lint fixes, formatting, unused imports in build-modified files only. No behavioral changes."
 hint: "Paste the build handoff or list the files that were modified."
 agent: ralph-tidy
+model: "claude-opus-4-6"
 ---
 
 # Tidy cleanup

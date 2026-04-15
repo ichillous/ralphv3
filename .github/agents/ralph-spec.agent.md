@@ -3,6 +3,7 @@ name: ralph-spec
 description: "Convert underspecified tasks into implementable specs with testable acceptance criteria, risk-rated assumptions, and explicit non-goals."
 argument-hint: "Problem statement + known constraints. Output is a spec with acceptance criteria, not code."
 tools: ["read", "search"]
+model: "claude-opus-4-6"
 handoffs:
   - label: Create plan
     agent: ralph-plan

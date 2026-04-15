@@ -324,7 +324,7 @@ name: ralph
 description: Orchestrate Ralph-loop: discover repo, control scope, route to spec/plan/build/review/tidy with strict stage gates.
 argument-hint: "Goal + constraints + definition of done. Example: 'Fix failing tests in X; keep public API stable; no new deps.'"
 target: vscode
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 tools: ["read", "search", "edit", "execute", "agent"]
 handoffs:
   - label: Draft spec
@@ -376,7 +376,7 @@ name: ralph-spec
 description: Convert underspecified tasks into an implementable spec with acceptance criteria, assumptions, and non-goals.
 argument-hint: "Problem statement + constraints. Output is a spec, not code."
 target: vscode
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 tools: ["read", "search"]
 handoffs:
   - label: Create plan
@@ -421,7 +421,7 @@ name: ralph-plan
 description: Produce a concise, verification-first implementation plan with file-level steps and a test strategy.
 argument-hint: "Input: spec or clear task. Output: plan only. No code edits."
 target: vscode
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 tools: ["read", "search"]
 handoffs:
   - label: Implement
@@ -469,7 +469,7 @@ name: ralph-build
 description: Implement an approved plan, run repo checks, and produce a clean change summary.
 argument-hint: "Input: approved plan. Output: code changes + verification summary."
 target: vscode
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 tools: ["read", "search", "edit", "execute"]
 handoffs:
   - label: Review
@@ -516,7 +516,7 @@ name: ralph-review
 description: Read-only, strict review: correctness, security, regression risk, and test adequacy with blocking/non-blocking findings.
 argument-hint: "Input: change summary or diff context. Output: findings + required fixes."
 target: vscode
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 tools: ["read", "search"]
 handoffs:
   - label: Fix issues
@@ -567,7 +567,7 @@ name: ralph-tidy
 description: Non-destructive cleanup after implementation: lint/format/unused code and small maintainability fixes without scope expansion.
 argument-hint: "Input: implemented change. Output: minimal tidy diff + verification summary."
 target: vscode
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 tools: ["read", "search", "edit", "execute"]
 handoffs:
   - label: Review
@@ -611,7 +611,7 @@ name: ralph-loop
 description: Run the full Ralph-loop with strict stage gates and a single structured handoff record per stage.
 argument-hint: "Goal + constraints + definition of done."
 agent: ralph
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Task: ${input:task:Describe the task}
@@ -630,7 +630,7 @@ name: ralph-fast
 description: Fast lane for small, well-scoped changes. Still requires verification and a clean handoff record.
 argument-hint: "Tiny change request, clear acceptance, clear verification."
 agent: ralph
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Task: ${input:task:Describe the small task}
@@ -650,7 +650,7 @@ name: ralph-spec
 description: Produce a concise spec: acceptance criteria, assumptions ledger, and non-goals.
 argument-hint: "Underspecified task → spec."
 agent: ralph-spec
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Task: ${input:task:Describe the problem and constraints}
@@ -668,7 +668,7 @@ name: ralph-plan
 description: Produce a verification-first implementation plan with file-level steps.
 argument-hint: "Clear task or spec → plan."
 agent: ralph-plan
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Task/spec context: ${input:context:Paste the task or spec context}
@@ -686,7 +686,7 @@ name: ralph-build
 description: Implement an approved plan and run repo checks.
 argument-hint: "Approved plan → implementation."
 agent: ralph-build
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Approved plan context: ${input:plan:Paste the approved plan or the RALPH_HANDOFF plan}
@@ -704,7 +704,7 @@ name: ralph-review
 description: Strict, read-only review with blocking vs non-blocking findings.
 argument-hint: "Implementation summary/diff context → review."
 agent: ralph-review
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Review target: ${input:context:Describe what changed (or paste the RALPH_HANDOFF from build/tidy)}
@@ -722,7 +722,7 @@ name: ralph-tidy
 description: Non-destructive cleanup after implementation (lint/format/unused imports) without scope expansion.
 argument-hint: "Implementation done → tidy."
 agent: ralph-tidy
-model: GPT-5.3 (copilot)
+model: "claude-opus-4-6"
 ---
 
 Tidy target: ${input:context:Describe what changed (or paste the RALPH_HANDOFF from build)}

@@ -3,6 +3,7 @@ name: ralph-plan
 description: "Produce a verification-first implementation plan with file-level steps, dependency ordering, and AC-to-check mapping."
 hint: "Paste a spec or describe a clear task with acceptance criteria."
 agent: ralph-plan
+model: "claude-opus-4-6"
 ---
 
 # Plan generation

@@ -3,6 +3,7 @@ name: ralph-spec
 description: "Produce a precise spec with testable acceptance criteria, risk-rated assumptions, and explicit non-goals."
 hint: "Describe an underspecified problem that needs clarification before planning."
 agent: ralph-spec
+model: "claude-opus-4-6"
 ---
 
 # Spec generation

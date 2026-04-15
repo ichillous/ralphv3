@@ -3,6 +3,7 @@ name: ralph-build
 description: "Implement an approved plan with incremental verification, run repo checks, and produce a clean change summary with pass/fail results."
 argument-hint: "Input: approved plan with acceptance criteria. Output: implemented code changes + verification results."
 tools: ["read", "search", "edit", "execute"]
+model: "claude-opus-4-6"
 handoffs:
   - label: Review
     agent: ralph-review

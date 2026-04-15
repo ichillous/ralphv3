@@ -3,6 +3,7 @@ name: ralph-build
 description: "Implement an approved plan with incremental verification and minimal diffs."
 hint: "Paste the approved plan or RALPH_HANDOFF from the planning stage."
 agent: ralph-build
+model: "claude-opus-4-6"
 ---
 
 # Implementation

@@ -3,6 +3,7 @@ name: ralph-fast
 description: "Fast lane for small, well-scoped changes (1-3 files). Inline plan, immediate build, quick verification."
 hint: "Describe a small, clear change with obvious acceptance criteria."
 agent: ralph
+model: "claude-opus-4-6"
 ---
 
 # Ralph-loop fast lane

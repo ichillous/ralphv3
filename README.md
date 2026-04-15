@@ -1,10 +1,21 @@
-# Ralph-loop: Production VS Code Copilot Agent Architecture
+# Ralph-loop v4: Production VS Code Copilot Agent Architecture (Claude Opus 4.6)
 
-A production-grade multi-agent orchestration system for VS Code GitHub Copilot custom agents, optimized for the **GPT-5.3 xhigh** model.
+A production-grade multi-agent orchestration system for VS Code GitHub Copilot custom agents, pinned to the **Claude Opus 4.6** model for deterministic multi-stage engineering workflows.
 
 ## What is Ralph-loop?
 
 Ralph-loop is a staged pipeline of six specialized AI agents that collaborate through strict stage gates and structured handoff records. It turns VS Code Copilot into a disciplined engineering workflow: spec, plan, build, review, and tidy -- with an orchestrator controlling scope and iteration limits.
+
+## v4 notes
+
+Ralph-loop **v4** pins every agent and prompt to `claude-opus-4-6` via the `model` field in YAML frontmatter. This:
+
+- Ensures deterministic behavior across all stages regardless of the user's default model
+- Leverages Claude Opus 4.6's strengths: careful step-by-step reasoning, strict instruction following, and structured output
+- Prevents accidental downgrade to faster models mid-pipeline, which can cause inconsistent handoff records
+- Works unchanged with any VS Code Copilot installation that has Claude Opus 4.6 available
+
+To switch models, update the `model` field in each `.agent.md` and `.prompt.md` file. Accepted formats include the short ID (`claude-opus-4-6`) or display name (`"Claude Opus 4.6 (copilot)"`).
 
 ## Architecture
 

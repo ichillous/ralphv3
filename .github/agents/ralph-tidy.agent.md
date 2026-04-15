@@ -3,6 +3,7 @@ name: ralph-tidy
 description: "Non-destructive cleanup after implementation: lint fixes, formatting, unused imports/variables, and minor hygiene in touched files only. No scope expansion."
 argument-hint: "Input: build handoff with list of changed files. Output: minimal tidy diff + verification results."
 tools: ["read", "search", "edit", "execute"]
+model: "claude-opus-4-6"
 handoffs:
   - label: Review tidy changes
     agent: ralph-review

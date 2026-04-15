@@ -3,6 +3,7 @@ name: ralph-loop
 description: "Run the full Ralph-loop pipeline: orchestrate → spec → plan → build → review → tidy with strict stage gates."
 hint: "Describe your task, constraints, and what 'done' looks like."
 agent: ralph
+model: "claude-opus-4-6"
 ---
 
 # Full Ralph-loop

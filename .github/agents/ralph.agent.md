@@ -3,6 +3,7 @@ name: ralph
 description: "Ralph-loop orchestrator: intake, repo discovery, complexity assessment, scope control, and routing to spec/plan/build/review/tidy with strict stage gates."
 argument-hint: "Goal + constraints + definition of done. Example: 'Fix failing tests in X; keep public API stable; no new deps.'"
 tools: ["read", "search", "edit", "execute", "agent"]
+model: "claude-opus-4-6"
 handoffs:
   - label: Draft spec
     agent: ralph-spec

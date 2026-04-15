@@ -3,6 +3,7 @@ name: ralph-review
 description: "Strict, read-only code review with BLOCKING/NON-BLOCKING classification, security audit, and regression analysis."
 hint: "Paste the build handoff or describe what changed."
 agent: ralph-review
+model: "claude-opus-4-6"
 ---
 
 # Code review

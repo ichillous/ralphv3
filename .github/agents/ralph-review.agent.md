@@ -3,6 +3,7 @@ name: ralph-review
 description: "Strict, read-only code review: correctness, security (OWASP-aware), regression risk, test adequacy, with BLOCKING/NON-BLOCKING classification and evidence for every finding."
 argument-hint: "Input: change summary or build handoff record. Output: classified findings with evidence and required fixes."
 tools: ["read", "search"]
+model: "claude-opus-4-6"
 handoffs:
   - label: Fix blocking issues
     agent: ralph-build

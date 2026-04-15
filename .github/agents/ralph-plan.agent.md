@@ -3,6 +3,7 @@ name: ralph-plan
 description: "Produce a verification-first implementation plan with file-level steps, dependency ordering, test strategy, and rollback notes."
 argument-hint: "Input: spec or clear task with acceptance criteria. Output: implementation plan only, no code edits."
 tools: ["read", "search"]
+model: "claude-opus-4-6"
 handoffs:
   - label: Implement
     agent: ralph-build
